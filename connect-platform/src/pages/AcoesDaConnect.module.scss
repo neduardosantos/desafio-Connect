@@ -1,0 +1,88 @@
+@import '../styles/variables';
+
+.acoesSection {
+  min-height: calc(100vh - 80px);
+  padding: $spacing-xxl 0;
+  background-color: #f8f9fa;
+}
+
+.container {
+  @include container;
+  padding: 0 $spacing-md;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: $spacing-xxl;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.title {
+  font-size: $font-size-xxlarge;
+  color: $primary-color;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-md;
+}
+
+.description {
+  font-size: $font-size-large;
+  color: $text-color;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: $spacing-lg;
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+// Animações
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsividade
+@include mobile {
+  .acoesSection {
+    padding: $spacing-lg 0;
+  }
+
+  .header {
+    margin-bottom: $spacing-lg;
+  }
+
+  .title {
+    font-size: $font-size-xlarge;
+  }
+
+  .description {
+    font-size: $font-size-medium;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: $spacing-md;
+  }
+}
+
+@media (min-width: $breakpoint-mobile + 1) and (max-width: $breakpoint-tablet) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: $breakpoint-desktop) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

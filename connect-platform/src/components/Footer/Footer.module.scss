@@ -1,0 +1,142 @@
+@import '../../styles/variables';
+
+.footer {
+  background-color: $primary-color;
+  color: $white;
+  margin-top: auto;
+  padding: $spacing-xl 0;
+}
+
+.footerContainer {
+  @include container;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $spacing-lg;
+  padding: 0 $spacing-md;
+}
+
+.logoSection {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  flex-shrink: 0;
+}
+
+.logo {
+  height: 40px;
+  width: auto;
+}
+
+.logoText {
+  font-size: $font-size-xlarge;
+  font-weight: $font-weight-normal;
+  margin: 0;
+}
+
+.infoSection {
+  text-align: center;
+  flex: 1;
+}
+
+.copyright,
+.disclaimer {
+  margin: 0;
+  font-size: $font-size-small;
+  font-weight: $font-weight-normal;
+  line-height: 1.5;
+}
+
+.disclaimer {
+  margin-top: $spacing-xs;
+  opacity: 0.9;
+}
+
+.socialLinks {
+  display: flex;
+  gap: $spacing-md;
+  align-items: center;
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: $border-radius-full;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: $transition-normal;
+
+  img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+  }
+}
+
+// Responsividade
+@include mobile {
+  .footer {
+    padding: $spacing-lg 0;
+  }
+
+  .footerContainer {
+    flex-direction: column;
+    text-align: center;
+    gap: $spacing-md;
+  }
+
+  .logoSection {
+    flex-direction: column;
+  }
+
+  .logoText {
+    font-size: $font-size-large;
+  }
+
+  .infoSection {
+    order: 2;
+  }
+
+  .copyright,
+  .disclaimer {
+    font-size: 0.75rem;
+  }
+
+  .socialLinks {
+    order: 1;
+    gap: $spacing-sm;
+  }
+
+  .socialLink {
+    width: 35px;
+    height: 35px;
+
+    img {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+@media (min-width: $breakpoint-mobile + 1) and (max-width: $breakpoint-tablet) {
+  .footerContainer {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .logoSection {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .infoSection {
+    order: 2;
+  }
+}

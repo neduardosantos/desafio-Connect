@@ -1,0 +1,154 @@
+@import '../styles/variables';
+
+.hero {
+  min-height: calc(100vh - 80px);
+  @include flex-center;
+  padding: $spacing-xl 0;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.heroContainer {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-xxl;
+  padding: 0 $spacing-md;
+}
+
+.content {
+  flex: 1;
+  @include flex-column;
+  gap: $spacing-lg;
+  max-width: 600px;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.title {
+  font-size: $font-size-hero;
+  color: $primary-color;
+  font-weight: $font-weight-bold;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.description {
+  font-size: $font-size-large;
+  color: $text-color;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.ctaButtons {
+  display: flex;
+  gap: $spacing-md;
+  margin-top: $spacing-md;
+}
+
+.imageContainer {
+  flex: 1;
+  max-width: 600px;
+  animation: fadeIn 1s ease-out 0.3s both;
+
+  @include flex-center;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  border-radius: $border-radius-lg;
+  box-shadow: $box-shadow-lg;
+  transition: $transition-slow;
+
+  &:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  }
+}
+
+// Animações
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsividade
+@include mobile {
+  .hero {
+    min-height: auto;
+    padding: $spacing-lg 0;
+  }
+
+  .heroContainer {
+    flex-direction: column;
+    gap: $spacing-lg;
+    text-align: center;
+  }
+
+  .content {
+    align-items: center;
+    gap: $spacing-md;
+  }
+
+  .title {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .description {
+    font-size: $font-size-medium;
+  }
+
+  .ctaButtons {
+    flex-direction: column;
+    width: 100%;
+    gap: $spacing-sm;
+
+    a {
+      width: 100%;
+    }
+
+    button {
+      width: 100%;
+    }
+  }
+
+  .imageContainer {
+    width: 100%;
+  }
+
+  .image {
+    border-radius: $border-radius-full;
+  }
+}
+
+@media (min-width: $breakpoint-mobile + 1) and (max-width: $breakpoint-tablet) {
+  .heroContainer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .content {
+    align-items: center;
+  }
+
+  .title {
+    font-size: 3.5rem;
+  }
+
+  .description {
+    font-size: $font-size-medium;
+  }
+}
+
+@media (min-width: $breakpoint-desktop) {
+  .title {
+    font-size: 6rem;
+  }
+}

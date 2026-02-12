@@ -1,0 +1,107 @@
+// ===== CORES =====
+$primary-color: #205691;
+$primary-dark: #1a4775;
+$primary-light: #2d6aac;
+$secondary-color: #00aaff;
+$accent-color: #278733;
+$accent-light: #d4e7d6;
+
+// Cores neutras
+$white: #ffffff;
+$black: #000000;
+$gray-light: #efeeea;
+$gray-medium: #888888;
+$text-color: #333333;
+
+// ===== TIPOGRAFIA =====
+$font-family: "Inter", sans-serif;
+$font-size-base: 16px;
+
+// Tamanhos de fonte
+$font-size-small: 0.875rem;    // 14px
+$font-size-medium: 1rem;        // 16px
+$font-size-large: 1.5rem;       // 24px
+$font-size-xlarge: 2rem;        // 32px
+$font-size-xxlarge: 3rem;       // 48px
+$font-size-hero: 5.625rem;      // 90px
+
+// Pesos de fonte
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// ===== ESPAÇAMENTOS =====
+$spacing-xs: 0.5rem;    // 8px
+$spacing-sm: 1rem;      // 16px
+$spacing-md: 1.5rem;    // 24px
+$spacing-lg: 2rem;      // 32px
+$spacing-xl: 3rem;      // 48px
+$spacing-xxl: 4rem;     // 64px
+
+// ===== BREAKPOINTS =====
+$breakpoint-mobile: 500px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-wide: 1440px;
+
+// ===== BORDAS =====
+$border-radius-sm: 8px;
+$border-radius-md: 10px;
+$border-radius-lg: 16px;
+$border-radius-full: 100%;
+
+// ===== SOMBRAS =====
+$box-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+$box-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+$box-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+
+// ===== TRANSIÇÕES =====
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+// ===== MIXINS =====
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// Responsividade
+@mixin mobile {
+  @media (max-width: $breakpoint-mobile) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: $breakpoint-mobile + 1) and (max-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+// Container responsivo
+@mixin container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
